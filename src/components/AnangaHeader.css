@@ -1,0 +1,335 @@
+/* ANANGA — approved single-row desktop header */
+.ananga-header,
+.ananga-header * {
+  box-sizing: border-box;
+}
+
+.ananga-header {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  min-height: 94px;
+  padding: 10px clamp(24px, 4.5vw, 92px);
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) auto minmax(360px, 1fr);
+  align-items: center;
+  column-gap: clamp(22px, 3vw, 58px);
+  background: #fff;
+  color: #151515;
+  border-bottom: 1px solid #eeeae6;
+  font-family: var(--ananga-sans);
+}
+
+.ananga-brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 18px;
+}
+
+.ananga-logo {
+  display: block;
+  width: 66px;
+  height: 64px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.ananga-brand::after {
+  content: "";
+  order: 1;
+  width: 1px;
+  height: 46px;
+  background: #bcb8b4;
+}
+
+.ananga-brand-text {
+  order: 2;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.ananga-wordmark {
+  color: #080808;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+}
+
+.ananga-wordmark .registered {
+  display: inline-block;
+  margin-left: 1px;
+  font-size: 10px;
+  font-weight: 600;
+  vertical-align: top;
+  letter-spacing: 0;
+}
+
+.ananga-tagline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #2b2724;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  white-space: nowrap;
+}
+
+.tagline-line {
+  display: none;
+}
+
+.ananga-navigation {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(22px, 3vw, 54px);
+  white-space: nowrap;
+}
+
+.ananga-navigation a {
+  color: #171513;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.ananga-navigation a:hover {
+  color: #c65d32;
+}
+
+.ananga-header-actions {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  justify-content: flex-end;
+  gap: clamp(12px, 1.6vw, 26px);
+}
+
+.ananga-user-greeting {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+.ananga-user-name {
+  color: #c65d32;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.ananga-logout-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #171513;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.ananga-logout-link:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.ananga-header-icon-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(15px, 1.8vw, 30px);
+  padding-left: clamp(12px, 1.6vw, 25px);
+  border-left: 1px solid #d9d5d1;
+}
+
+.ananga-header-icon-button {
+  position: relative;
+  width: 30px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+}
+
+.ananga-header-icon-button svg {
+  width: 25px;
+  height: 25px;
+}
+
+.ananga-cart-count {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #e65f2d;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+@media (max-width: 1180px) {
+  .ananga-header {
+    grid-template-columns: minmax(230px, .9fr) auto minmax(280px, 1fr);
+    column-gap: 18px;
+    padding-inline: 3%;
+  }
+
+  .ananga-logo {
+    width: 52px;
+    height: 56px;
+  }
+
+  .ananga-brand {
+    gap: 12px;
+  }
+
+  .ananga-wordmark {
+    font-size: 29px;
+  }
+
+  .ananga-navigation {
+    gap: 20px;
+  }
+
+  .ananga-navigation a,
+  .ananga-user-name,
+  .ananga-logout-link {
+    font-size: 14px;
+  }
+
+  .ananga-user-greeting {
+    gap: 10px;
+  }
+
+  .ananga-header-actions {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 850px) {
+  .ananga-header {
+    min-height: 82px;
+    grid-template-columns: 1fr auto;
+    row-gap: 8px;
+    padding: 9px 4%;
+  }
+
+  .ananga-brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ananga-navigation {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+    gap: clamp(18px, 5vw, 34px);
+    padding: 5px 0 2px;
+  }
+
+  .ananga-header-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ananga-user-name {
+    display: none;
+  }
+
+  .ananga-header-icon-row {
+    gap: 12px;
+    padding-left: 12px;
+  }
+
+  .ananga-header-icon-button svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ananga-header {
+    min-height: 76px;
+    padding: 8px 3%;
+  }
+
+  .ananga-logo {
+    width: 39px;
+    height: 44px;
+  }
+
+  .ananga-brand {
+    gap: 8px;
+  }
+
+  .ananga-brand::after {
+    height: 34px;
+  }
+
+  .ananga-wordmark {
+    font-size: 22px;
+    letter-spacing: -1px;
+  }
+
+  .ananga-tagline {
+    font-size: 6px;
+    letter-spacing: 1.5px;
+  }
+
+  .ananga-user-greeting {
+    gap: 8px;
+  }
+
+  .ananga-logout-link {
+    font-size: 12px;
+  }
+
+  .ananga-header-icon-row {
+    gap: 7px;
+    padding-left: 8px;
+  }
+
+  .ananga-header-icon-button {
+    width: 25px;
+  }
+
+  .ananga-header-icon-button svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .ananga-navigation {
+    gap: 15px;
+  }
+
+  .ananga-navigation a {
+    font-size: 11px;
+  }
+}

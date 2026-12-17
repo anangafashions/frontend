@@ -1,0 +1,95 @@
+
+.page {
+  min-height: 100vh;
+  padding: 28px 6%;
+  background: #faf8f5;
+  color: #191919;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e8e0d9;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 950;
+  letter-spacing: -2px;
+  text-decoration: none;
+  color: #191919;
+}
+
+.brand span {
+  margin-left: 3px;
+  font-size: 10px;
+  vertical-align: top;
+  letter-spacing: 0;
+}
+
+.secondary {
+  padding: 11px 16px;
+  border: 1px solid #d8d0c8;
+  background: white;
+  color: #20203b;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.panel {
+  width: min(100%, 760px);
+  margin: 10vh auto;
+  padding: clamp(26px, 5vw, 52px);
+  border: 1px solid #eee7e1;
+  background: white;
+  box-shadow: 0 18px 60px rgba(37, 25, 16, 0.06);
+}
+
+.eyebrow {
+  color: #df623f;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.panel h1 {
+  margin: 10px 0 15px;
+  font-size: clamp(30px, 5vw, 48px);
+  letter-spacing: -1.5px;
+}
+
+.panel p {
+  color: #716a65;
+  line-height: 1.65;
+}
+
+.role {
+  display: inline-block;
+  margin: 15px 0;
+  padding: 9px 12px;
+  background: #f5f0ea;
+  color: #252540;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.note {
+  font-size: 12px;
+}
+
+.primary {
+  display: inline-flex;
+  margin-top: 12px;
+  padding: 14px 18px;
+  background: #20203b;
+  color: white;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.7px;
+  text-decoration: none;
+}

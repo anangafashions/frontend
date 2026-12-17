@@ -1,0 +1,72 @@
+* { box-sizing: border-box; }
+.ananga-studio {
+  min-height: 100vh; background: #f3e7d9; color: #111;
+  font-family: Arial, Helvetica, sans-serif; padding: 28px 34px 36px;
+}
+.ananga-studio-top { max-width: 1700px; margin: 0 auto; }
+.ananga-studio-title { display:flex; align-items:center; justify-content:space-between; margin: 4px 10px 24px; }
+.ananga-studio-title h1 { margin:0; font-size: clamp(24px,2.2vw,38px); font-weight:900; letter-spacing:2px; }
+.ananga-studio-title h1 span { color:#b27649; }
+.ananga-studio-title p { margin:0; font-weight:800; font-size:14px; letter-spacing:5px; }
+.ananga-studio-layout { display:grid; grid-template-columns:minmax(280px, 26%) 1fr; gap:32px; align-items:stretch; }
+.ananga-fit-panel { padding: 24px 8px 0 10px; }
+.ananga-fit-panel h2 { font-size:16px; letter-spacing:4px; margin:0 0 12px; font-weight:900; }
+.ananga-fit-subtitle { margin:0 0 30px; font-size:14px; font-weight:800; color:#92745e; letter-spacing:4px; }
+.ananga-fit-card { width:100%; min-height:156px; position:relative; text-align:left; display:flex; flex-direction:column; gap:12px; padding:26px 28px; margin-bottom:22px; border:1px solid #e5d2bd; border-radius:27px; background:rgba(255,255,255,.48); cursor:pointer; transition: .2s ease; color:#111; }
+.ananga-fit-card.selected { border:2px solid #526c45; background:#fffaf5; box-shadow:0 2px 2px rgba(0,0,0,.08); }
+.ananga-fit-number { font-size:15px; font-weight:900; color:#b27649; letter-spacing:1px; margin-bottom:8px; }
+.ananga-fit-card strong { font-size:27px; font-weight:800; }
+.ananga-fit-card>span:last-child { font-size:19px; color:#666; }
+.ananga-fit-check { position:absolute; right:24px; top:22px; display:grid; place-items:center; width:42px; height:42px; background:#49683d; color:white; border-radius:50%; font-size:27px; font-weight:700; }
+.ananga-display-column { min-width:0; }
+.ananga-main-display { position:relative; width:100%; height:min(68vw, 690px); min-height:440px; max-height:690px; background:#d8c3a8; border-radius:10px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.ananga-main-model { display:block; height:100%; width:100%; object-fit:contain; user-select:none; }
+.ananga-angle-pill { position:absolute; top:24px; left:28px; z-index:2; display:flex; align-items:center; gap:12px; border-radius:30px; padding:10px 20px; background:rgba(20,20,20,.85); color:white; font-size:16px; }
+.ananga-angle-pill b { font-size:21px; }
+.ananga-arrow { position:absolute; top:50%; transform:translateY(-50%); border:0; width:68px; height:68px; border-radius:50%; background:#fff; color:#111; font-size:42px; line-height:1; cursor:pointer; box-shadow:0 3px 10px rgba(0,0,0,.08); }
+.ananga-arrow:hover { background:#111; color:white; }
+.ananga-arrow-left { left:30px; } .ananga-arrow-right { right:30px; }
+.ananga-rotate-hint { position:absolute; bottom:42px; left:50%; transform:translateX(-50%); color:white; font-weight:900; font-size:21px; text-shadow:0 2px 5px #333; text-align:center; }
+.ananga-rotate-ellipse { border:3px solid white; border-top-color:transparent; border-radius:50%; height:38px; width:300px; margin:2px auto 0; font-size:30px; line-height:28px; transform:rotate(-3deg); }
+.ananga-angle-strip { display:flex; align-items:center; gap:12px; padding:12px; margin-top:18px; background:rgba(255,255,255,.42); border-radius:25px; overflow-x:auto; }
+.ananga-angle-thumb { flex:0 0 112px; height:120px; position:relative; padding:0; overflow:hidden; border:2px solid #e1d5c9; border-radius:16px; background:#d9c7b5; cursor:pointer; }
+.ananga-angle-thumb.active { border:3px solid #526c45; }
+.ananga-angle-thumb img { height:100%; width:100%; object-fit:contain; display:block; }
+.ananga-angle-thumb span { position:absolute; left:7px; top:7px; font-size:11px; font-weight:bold; padding:3px 5px; border-radius:8px; background:rgba(20,20,20,.75); color:#fff; }
+.ananga-360-label { border:0; background:transparent; font-size:23px; font-weight:900; white-space:nowrap; padding:0 12px; cursor:pointer; }
+.ananga-360-label small { font-size:14px; }
+.ananga-color-row { display:flex; align-items:center; flex-wrap:wrap; gap:24px; padding:22px 10px 0; }
+.ananga-color-label { font-size:16px; } .ananga-color-label b { letter-spacing:3px; }
+.ananga-color-swatches { display:flex; gap:18px; align-items:center; }
+.ananga-swatch { width:46px; height:46px; border-radius:50%; border:2px solid #f3e7d9; outline:1px solid transparent; cursor:pointer; }
+.ananga-swatch.active { outline:2px solid #111; outline-offset:3px; }
+.ananga-swatch.unavailable { opacity:.72; cursor:not-allowed; }
+.ananga-color-note { color:#77685b; font-size:12px; margin:0; }
+@media(max-width:1000px) {
+ .ananga-studio { padding:18px 14px; }
+ .ananga-studio-title { margin:0 4px 18px; }
+ .ananga-studio-layout { grid-template-columns:1fr; gap:18px; }
+ .ananga-fit-panel { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:0; }
+ .ananga-fit-panel h2,.ananga-fit-subtitle { grid-column:1/-1; margin-bottom:0; }
+ .ananga-fit-card { min-height:140px; margin:0; padding:18px; }
+ .ananga-fit-card strong { font-size:22px; }
+ .ananga-fit-card>span:last-child { font-size:15px; }
+ .ananga-main-display { min-height:380px; height:75vw; max-height:600px; }
+ .ananga-arrow { width:48px; height:48px; font-size:32px; }
+ .ananga-arrow-left { left:12px; } .ananga-arrow-right { right:12px; }
+ .ananga-angle-thumb { flex-basis:88px; height:100px; }
+ .ananga-studio-title p { letter-spacing:2px; font-size:11px; }
+}
+@media(max-width:550px) {
+ .ananga-studio-title h1 { font-size:22px; letter-spacing:1px; }
+ .ananga-studio-title p { display:none; }
+ .ananga-fit-panel { grid-template-columns:1fr; }
+ .ananga-fit-card { min-height:120px; }
+ .ananga-main-display { min-height:360px; }
+ .ananga-angle-pill { top:12px; left:12px; padding:7px 12px; font-size:12px; }
+ .ananga-angle-pill b { font-size:16px; }
+ .ananga-rotate-hint { bottom:22px; font-size:16px; }
+ .ananga-rotate-ellipse { width:180px; }
+ .ananga-color-row { gap:15px; padding-left:4px; }
+ .ananga-swatch { width:36px; height:36px; }
+}

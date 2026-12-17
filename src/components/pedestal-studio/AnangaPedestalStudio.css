@@ -1,0 +1,721 @@
+/* ==========================================================================
+   ANANGA — Option 1: Split Luxury Boutique Atelier (360° Showroom)
+   Warm travertine & brushed-brass 360° stage paired with an airy warm-ivory
+   product configuration panel (Playfair Display + Plus Jakarta Sans + #073629).
+   All selectors are prefixed `ps-` to avoid clashing with existing styles.
+   ========================================================================== */
+
+.ps-root {
+  --ps-ink: #171513;
+  --ps-muted: #6b6258;
+  --ps-accent: #c65d32;
+  --ps-forest: #073629;
+  --ps-forest-hover: #0c4b3b;
+  --ps-brass: #b89660;
+  --ps-border: #e5ddd2;
+  --ped-w: clamp(320px, 34vw, 520px);
+  --ped-h: calc(var(--ped-w) / 5);
+
+  position: relative;
+  min-height: calc(100vh - 94px);
+  width: 100%;
+  color: var(--ps-ink);
+  font-family: var(--ananga-sans);
+  background: #f5efe6;
+}
+
+.ps-root *,
+.ps-root *::before,
+.ps-root *::after {
+  box-sizing: border-box;
+}
+
+.ps-root button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.ps-root button:focus-visible,
+.ps-stage:focus-visible {
+  outline: 2px solid var(--ps-forest);
+  outline-offset: 3px;
+}
+
+.ps-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Split-Screen Atelier Shell ── */
+.ps-atelier {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(380px, 1fr);
+  min-height: calc(100vh - 94px);
+}
+
+/* ── LEFT: 360° Travertine & Brass Stage ── */
+.ps-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 36px 40px;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  background:
+    radial-gradient(ellipse 68% 58% at 48% 36%, #faf7f2 0%, rgba(250, 247, 242, 0) 72%),
+    linear-gradient(180deg, #ede6dc 0%, #e5dcd0 64%, #d7ccbe 100%);
+}
+
+/* Subtle architectural floor horizon */
+.ps-stage::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 68%;
+  bottom: 0;
+  pointer-events: none;
+  border-top: 1px solid rgba(184, 150, 96, 0.22);
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.35), rgba(168, 152, 132, 0.16));
+}
+
+.ps-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.ps-stage-angle {
+  position: absolute;
+  top: 22px;
+  left: 28px;
+  z-index: 4;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.78);
+  border: 1px solid rgba(184, 150, 96, 0.32);
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ps-muted);
+}
+
+.ps-stage-angle strong {
+  color: var(--ps-ink);
+  font-weight: 700;
+}
+
+.ps-scene {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  height: clamp(470px, 72vh, 690px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 24px;
+}
+
+/* ── Model ── */
+.ps-model {
+  position: relative;
+  z-index: 2;
+  height: calc(100% - var(--ped-h) * 0.55);
+  max-height: 600px;
+  aspect-ratio: 1 / 1;
+  margin-bottom: calc(var(--ped-h) * -0.58);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ps-model.is-slim .ps-garment-stage-img {
+  transform: scaleX(0.95);
+}
+
+.ps-model-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 24px rgba(42, 32, 20, 0.2));
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, rgba(0, 0, 0, 0) 99%);
+  mask-image: linear-gradient(to bottom, #000 82%, rgba(0, 0, 0, 0) 99%);
+  transition: opacity 0.25s ease;
+}
+
+.ps-model.is-loading .ps-model-img {
+  opacity: 0.55;
+}
+
+.ps-model-placeholder {
+  position: absolute;
+  inset: 30% 16% auto;
+  padding: 16px 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ps-muted);
+  border-radius: 14px;
+  background: rgba(255, 253, 249, 0.85);
+  border: 1px solid var(--ps-border);
+  backdrop-filter: blur(10px);
+}
+
+/* ── Champagne-Gold Fabric-Zoom Loupe ── */
+.ps-loupe-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ps-lens {
+  position: absolute;
+  width: clamp(24px, 2.2vw, 32px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid rgba(184, 150, 96, 0.9);
+  background: rgba(255, 252, 246, 0.14);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.ps-loupe-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ps-loupe-line line {
+  stroke: rgba(184, 150, 96, 0.78);
+  stroke-width: 1.25;
+}
+
+.ps-loupe {
+  position: absolute;
+  left: 96%;
+  top: 13%;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: #efe9e0;
+  background-repeat: no-repeat;
+  border: 2.5px solid #d5ba8a;
+  box-shadow:
+    0 18px 34px rgba(54, 42, 26, 0.22),
+    0 0 0 1px rgba(255, 253, 249, 0.9),
+    inset 0 0 18px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Warm Travertine & Brushed-Brass Turntable Podium ── */
+.ps-pedestal {
+  position: relative;
+  z-index: 1;
+  width: var(--ped-w);
+  height: var(--ped-h);
+  flex: 0 0 auto;
+}
+
+.ps-pedestal-shadow {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: -24%;
+  height: 56%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(46, 36, 24, 0.34) 0%, rgba(46, 36, 24, 0) 70%);
+  filter: blur(10px);
+}
+
+.ps-pedestal-base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22%;
+  height: 66%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 30%, #f8f4ec 0%, #e7dfd1 58%, #d2c5b2 100%);
+  border: 1.5px solid rgba(196, 166, 118, 0.75);
+  box-shadow:
+    0 12px 0 -1px #cabba5,
+    0 13.5px 0 0 rgba(184, 150, 96, 0.85),
+    0 24px 34px rgba(54, 42, 26, 0.2),
+    inset 0 -6px 14px rgba(154, 134, 108, 0.32);
+}
+
+.ps-pedestal-top {
+  position: absolute;
+  left: 11%;
+  right: 11%;
+  top: 0;
+  height: 62%;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 36%, #fcfaf6 0%, #eee6d9 58%, #ddd2c1 100%);
+  border: 1.5px solid rgba(196, 166, 118, 0.8);
+  box-shadow:
+    0 7px 0 -1px #d4c6b2,
+    0 8.5px 0 0 rgba(184, 150, 96, 0.85),
+    inset 0 2px 6px rgba(255, 255, 255, 0.85),
+    inset 0 -8px 16px rgba(158, 138, 112, 0.24);
+}
+
+.ps-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(184, 150, 96, 0.55);
+  box-shadow: 0 1px 0 rgba(255, 252, 246, 0.8);
+}
+
+.ps-ring-1 { inset: 12% 8%; }
+.ps-ring-2 { inset: 24% 18%; }
+.ps-ring-3 { inset: 36% 30%; }
+
+.ps-sheen-wrap {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.ps-sheen {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  aspect-ratio: 1;
+  transform: translateY(-50%) rotate(0deg);
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 252, 245, 0) 0deg,
+    rgba(255, 252, 245, 0) 250deg,
+    rgba(255, 252, 245, 0.72) 300deg,
+    rgba(255, 252, 245, 0) 340deg
+  );
+  opacity: 0.45;
+}
+
+.ps-pedestal.is-turning .ps-sheen {
+  opacity: 0.9;
+  animation: ps-turn 2.6s linear infinite;
+}
+
+@keyframes ps-turn {
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+/* ── 360° Spin Pill anchored below podium ── */
+.ps-spin {
+  position: relative;
+  z-index: 4;
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 150, 96, 0.45);
+  background: rgba(255, 253, 249, 0.92);
+  color: var(--ps-ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 24px rgba(54, 42, 26, 0.14);
+  backdrop-filter: blur(12px);
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.ps-spin:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+}
+
+.ps-spin.is-active {
+  background: var(--ps-forest);
+  border-color: var(--ps-forest);
+  color: #ffffff;
+}
+
+.ps-spin.is-active .ps-spin-icon {
+  animation: ps-icon-spin 1.8s linear infinite;
+}
+
+@keyframes ps-icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── RIGHT: Luxury Product Configuration Panel ── */
+.ps-panel {
+  background: #fdfbf7;
+  border-left: 1px solid var(--ps-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 3.2vw, 44px) clamp(22px, 3vw, 44px);
+}
+
+.ps-panel-inner {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ps-panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ps-panel-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ps-accent);
+}
+
+.ps-panel-title {
+  margin: 0;
+  font-family: var(--ananga-display);
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--ps-ink);
+}
+
+.ps-panel-price-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.ps-panel-price {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ps-ink);
+}
+
+.ps-panel-tax {
+  font-size: 12.5px;
+  color: var(--ps-muted);
+}
+
+.ps-in-stock {
+  color: #067647;
+  font-weight: 600;
+}
+
+.ps-out-stock {
+  color: #b42318;
+  font-weight: 600;
+}
+
+.ps-fabric-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.ps-fabric-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ps-border);
+  background: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #4f473f;
+}
+
+.ps-divider {
+  border: 0;
+  border-top: 1px solid var(--ps-border);
+  margin: 0;
+}
+
+.ps-status-banner {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  color: #b42318;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.ps-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ps-group-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4f473f;
+  letter-spacing: 0.02em;
+}
+
+.ps-group-label strong {
+  color: var(--ps-ink);
+}
+
+/* ── Fit Segmented Toggle ── */
+.ps-fit {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--ps-border);
+  background: #f3ede3;
+}
+
+.ps-fit button {
+  border: 0;
+  background: transparent;
+  color: var(--ps-muted);
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ps-fit button.is-active {
+  background: var(--ps-forest);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(7, 54, 41, 0.22);
+}
+
+/* ── S3 Colour Grid ── */
+.ps-dock {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 188px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.ps-dock-status {
+  grid-column: 1 / -1;
+  font-size: 12.5px;
+  color: var(--ps-muted);
+  padding: 8px 4px;
+}
+
+.ps-swatch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--ps-border);
+  background: #ffffff;
+  text-align: left;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.ps-swatch:hover {
+  border-color: #b89660;
+  transform: translateY(-1px);
+}
+
+.ps-swatch.is-active {
+  border: 1.5px solid var(--ps-ink);
+  box-shadow: 0 4px 12px rgba(23, 21, 19, 0.1);
+}
+
+.ps-swatch-img {
+  width: 34px;
+  height: 38px;
+  border-radius: 6px;
+  object-fit: contain;
+  background: #f5efe6;
+  flex: 0 0 auto;
+}
+
+.ps-swatch-color-fallback {
+  display: inline-block;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.ps-swatch-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ps-swatch-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ps-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ps-swatch-price {
+  font-size: 11px;
+  color: var(--ps-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Option-A Size Buttons ── */
+.ps-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ps-size-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ps-sizes button {
+  min-width: 52px;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ps-border);
+  background: #ffffff;
+  color: var(--ps-ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.ps-sizes button:hover:not(:disabled) {
+  border-color: var(--ps-forest);
+}
+
+.ps-sizes button.is-active {
+  background: var(--ps-forest);
+  border-color: var(--ps-forest);
+  color: #ffffff;
+}
+
+.ps-sizes button.is-unavailable,
+.ps-sizes button:disabled {
+  background: #ece7df;
+  border-color: #d7cfc4;
+  color: #938a7f;
+  cursor: not-allowed;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.ps-size-oos {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 999px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+/* ── Primary Deep Forest Green ADD TO BAG CTA ── */
+.ps-add {
+  width: 100%;
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ps-forest);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  box-shadow: 0 10px 24px rgba(7, 54, 41, 0.22);
+  transition: background 0.2s ease, transform 0.18s ease;
+}
+
+.ps-add:hover:not(:disabled) {
+  background: var(--ps-forest-hover);
+  transform: translateY(-1px);
+}
+
+.ps-add:disabled {
+  background: #a9a29a;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.ps-add.is-added {
+  background: #067647;
+}
+
+.ps-add.is-error {
+  background: #b42318;
+}
+
+/* ── Responsive Stacking on Tablet / Mobile ── */
+@media (max-width: 980px) {
+  .ps-atelier {
+    grid-template-columns: 1fr;
+  }
+
+  .ps-stage {
+    padding: 20px 16px 28px;
+  }
+
+  .ps-scene {
+    height: clamp(380px, 56vh, 520px);
+  }
+
+  .ps-loupe {
+    left: 72%;
+    top: 8%;
+    width: 26%;
+  }
+
+  .ps-panel {
+    border-left: 0;
+    border-top: 1px solid var(--ps-border);
+    padding: 24px 18px 36px;
+  }
+}
+
+@media (max-width: 540px) {
+  .ps-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,736 @@
+/* ======================================================================
+   ANANGA T-SHIRT STUDIO — HD Glossy Luxury Showroom
+   ====================================================================== */
+
+.ananga-studio {
+  min-height: calc(100vh - 94px);
+  background: linear-gradient(180deg, #f7ede1 0%, #f2e4d3 100%);
+  color: #101010;
+  padding: 20px 2.5% 28px;
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+.ananga-studio * {
+  box-sizing: border-box;
+}
+
+/* ── Heading row ── */
+.studio-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 18px;
+}
+
+.studio-heading h1 {
+  font-size: clamp(24px, 2.4vw, 38px);
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+.studio-heading h1 span {
+  color: #b67848;
+}
+
+.studio-tagline {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+/* ── Grid layout ── */
+.studio-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   LEFT SIDEBAR — Fit cards only
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.studio-sidebar {
+  padding: 6px 0;
+}
+
+.studio-sidebar h2 {
+  font-size: 17px;
+  letter-spacing: 3.5px;
+  font-weight: 900;
+  margin: 4px 0 8px;
+}
+
+.studio-subheading {
+  color: #88735f;
+  letter-spacing: 3.5px;
+  font-size: 12px;
+  font-weight: 900;
+  margin: 0 0 18px;
+}
+
+.fit-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 20px 22px;
+  min-height: 138px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(180, 130, 90, 0.25);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: border 0.2s, background 0.2s, transform 0.2s, box-shadow 0.2s;
+  color: #101010;
+}
+
+.fit-card:hover {
+  transform: translateY(-2px);
+}
+
+.fit-card.selected {
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #536d43;
+  box-shadow: 0 8px 20px rgba(83, 109, 67, 0.14);
+}
+
+.fit-number {
+  color: #b77749;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.fit-check {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #536d43;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.fit-card h3 {
+  font-size: 20px;
+  margin: 14px 0 8px;
+  font-weight: 900;
+}
+
+.fit-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   CENTER VIEWER — HD Glossy Luxury Showroom + Smooth 360° Avatar
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.studio-main {
+  min-width: 0;
+}
+
+.studio-viewer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  height: clamp(470px, 42vw, 610px);
+  background: #9f7c54;
+  box-shadow:
+    0 24px 55px rgba(56, 36, 16, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+}
+
+.studio-viewer:active {
+  cursor: grabbing;
+}
+
+.showroom-arch-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.showroom-ambient-photo {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(8px) saturate(1.12) brightness(0.95);
+  transform: scale(1.04);
+}
+
+.showroom-wall-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(255, 232, 190, 0.72) 0%,
+    rgba(182, 138, 92, 0.42) 48%,
+    rgba(58, 38, 20, 0.55) 100%
+  );
+}
+
+.showroom-arch-outer-glow {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(55%, 570px);
+  height: 92%;
+  border-radius: 50% 50% 0 0 / 48% 48% 0 0;
+  box-shadow: 0 0 75px 14px rgba(255, 204, 122, 0.78);
+}
+
+.showroom-arch-inner {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(52%, 540px);
+  height: 91%;
+  border-radius: 50% 50% 0 0 / 48% 48% 0 0;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255, 248, 234, 0.96) 0%, transparent 55%),
+    linear-gradient(
+      180deg,
+      #ecdbc4 0%,
+      #dfcaa9 56%,
+      #c6a781 100%
+    );
+  box-shadow:
+    inset 0 10px 40px rgba(255, 218, 160, 0.65),
+    inset 0 0 0 1px rgba(255, 246, 224, 0.5);
+}
+
+.showroom-arch-ring {
+  position: absolute;
+  top: 2.2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(53.4%, 554px);
+  height: 92%;
+  border-radius: 50% 50% 0 0 / 48% 48% 0 0;
+  border: 6px solid rgba(255, 246, 222, 0.96);
+  border-bottom: none;
+  box-shadow:
+    0 0 28px rgba(255, 210, 134, 0.95),
+    inset 0 0 24px rgba(255, 220, 160, 0.75);
+}
+
+.showroom-wordmark {
+  position: absolute;
+  top: 20%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 500;
+  letter-spacing: 14px;
+  color: rgba(45, 33, 22, 0.68);
+  text-shadow: 0 1px 2px rgba(255, 245, 225, 0.45);
+}
+
+.showroom-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14%;
+  background: linear-gradient(
+    180deg,
+    rgba(214, 182, 144, 0.55) 0%,
+    rgba(130, 96, 62, 0.85) 100%
+  );
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255, 244, 220, 0.55);
+}
+
+.showroom-gloss-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    transparent 35%,
+    transparent 70%,
+    rgba(255, 242, 214, 0.08) 100%
+  );
+}
+
+/* ── Model / Avatar container ── */
+.model-image-container {
+  position: relative;
+  z-index: 2;
+  height: 98%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.model-image-container.fit-regular {
+  transform: scaleX(1);
+}
+
+.model-image-container.fit-slim {
+  transform: scaleX(0.955);
+}
+
+.studio-model-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  filter: drop-shadow(0 16px 28px rgba(34, 22, 12, 0.32));
+  transition: opacity 0.16s ease;
+}
+
+/* ── Angle indicator badge ── */
+.angle-indicator {
+  position: absolute;
+  z-index: 6;
+  top: 18px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(18, 18, 18, 0.84);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 40px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.angle-indicator strong {
+  font-size: 18px;
+}
+
+.angle-indicator span {
+  font-size: 14px;
+}
+
+/* ── Navigation arrows ── */
+.viewer-arrow {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: #111;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 30px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: background 0.15s, transform 0.15s;
+}
+
+.viewer-arrow:hover {
+  background: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.viewer-arrow-left {
+  left: 16px;
+}
+
+.viewer-arrow-right {
+  right: 16px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   FLOATING GLOSSY PRODUCT CARDS — 2 on left, 2 on right
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.product-cards {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 68px;
+  pointer-events: none;
+}
+
+.product-cards-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.floating-product-card {
+  width: clamp(104px, 11.2vw, 152px);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 248, 238, 0.78) 0%,
+    rgba(232, 208, 182, 0.62) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.68);
+  border-radius: 16px;
+  padding: 10px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  color: #111;
+  box-shadow:
+    0 10px 26px rgba(45, 28, 12, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.floating-product-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 248, 238, 0.88);
+}
+
+.floating-product-card.product-selected {
+  border: 2px solid #ffffff;
+  background: rgba(255, 251, 246, 0.92);
+  box-shadow:
+    0 12px 30px rgba(38, 22, 8, 0.24),
+    0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.product-card-image {
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.product-tee-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.product-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 8px;
+}
+
+.product-card-info strong {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.product-card-info span {
+  font-weight: 900;
+  font-size: 14px;
+}
+
+/* ── Interactive 360° VIEW button/caption ── */
+.rotation-caption {
+  position: absolute;
+  z-index: 6;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 215px;
+  padding: 6px 10px 4px;
+  border: none;
+  border-radius: 24px;
+  background: rgba(24, 16, 8, 0.28);
+  backdrop-filter: blur(6px);
+  text-align: center;
+  color: white;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.rotation-caption:hover {
+  background: rgba(24, 16, 8, 0.44);
+  transform: translateX(-50%) scale(1.03);
+}
+
+.rotation-caption.rotating {
+  background: rgba(83, 109, 67, 0.72);
+}
+
+.rotation-caption svg {
+  width: 100%;
+  display: block;
+  margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   BOTTOM ACTION BAR — Selected Tee + Sizes (S, M, L, XL) + Add to Bag
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.studio-action-bar {
+  margin-top: 14px;
+  padding: 16px 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 28px rgba(68, 45, 24, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.action-product-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.action-product-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(180, 130, 90, 0.25);
+  background: #ede2d6;
+}
+
+.action-product-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.action-product-meta strong {
+  font-size: 16px;
+  font-weight: 900;
+  color: #141414;
+}
+
+.action-product-meta span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b5847;
+}
+
+.action-size-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.action-size-label {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #6b5847;
+}
+
+.size-pills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.size-pill {
+  min-width: 48px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(93, 73, 53, 0.24);
+  background: rgba(255, 255, 255, 0.78);
+  color: #241c16;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.size-pill:hover {
+  border-color: #536d43;
+  transform: translateY(-1px);
+}
+
+.size-pill.active {
+  background: #231b15;
+  border-color: #231b15;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(35, 27, 21, 0.22);
+}
+
+.add-to-bag-btn {
+  min-width: 200px;
+  height: 48px;
+  padding: 0 26px;
+  border: none;
+  border-radius: 12px;
+  background: #231b15;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1.6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(35, 27, 21, 0.22);
+  transition: background 0.2s, transform 0.15s;
+}
+
+.add-to-bag-btn:hover {
+  background: #382c22;
+  transform: translateY(-1px);
+}
+
+.add-to-bag-btn.added {
+  background: #536d43;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1280px) {
+  .studio-layout {
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .product-cards {
+    padding: 0 56px;
+  }
+
+  .floating-product-card {
+    width: clamp(92px, 10vw, 126px);
+  }
+}
+
+@media (max-width: 960px) {
+  .studio-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .studio-sidebar h2,
+  .studio-subheading {
+    grid-column: 1 / -1;
+  }
+
+  .fit-card {
+    min-height: 105px;
+    margin-bottom: 0;
+  }
+
+  .studio-viewer {
+    height: 480px;
+  }
+
+  .product-cards {
+    padding: 0 52px;
+  }
+
+  .product-cards-group {
+    gap: 8px;
+  }
+
+  .floating-product-card {
+    width: 86px;
+    padding: 7px;
+  }
+
+  .studio-action-bar {
+    justify-content: center;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ananga-studio {
+    padding: 14px;
+  }
+
+  .studio-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .studio-viewer {
+    height: 390px;
+  }
+
+  .product-cards {
+    padding: 0 10px;
+    align-items: flex-end;
+    padding-bottom: 58px;
+  }
+
+  .floating-product-card {
+    width: 68px;
+    padding: 5px;
+    border-radius: 10px;
+  }
+
+  .product-card-info strong {
+    font-size: 9px;
+  }
+
+  .product-card-info span {
+    font-size: 10px;
+  }
+
+  .action-size-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .add-to-bag-btn {
+    width: 100%;
+  }
+}
